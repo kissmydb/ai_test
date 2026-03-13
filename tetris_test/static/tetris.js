@@ -140,6 +140,9 @@ function tick() {
 }
 
 function startGame() {
+  // Prevent accidental restarts caused by keyboard activation on focused button.
+  if (playing) return;
+
   const name = userEl.value.trim();
   if (!name) {
     alert("请先输入用户名");
@@ -152,6 +155,7 @@ function startGame() {
   spawnPiece();
   draw();
   playing = true;
+  startBtn.blur();
   clearInterval(timer);
   timer = setInterval(tick, 500);
 }
