@@ -1,6 +1,6 @@
 import unittest
 
-import calculator
+from app import calculator
 
 
 class TestCalculator(unittest.TestCase):

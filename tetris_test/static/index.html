@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TiDB 俄罗斯方块测试</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #111827;
+        --ink: #f9fafb;
+        --sub: #cbd5e1;
+        --line: #334155;
+        --accent: #22d3ee;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "IBM Plex Sans", "PingFang SC", sans-serif;
+        background: radial-gradient(circle at top, #1e293b, var(--bg));
+        color: var(--ink);
+        display: grid;
+        place-items: center;
+        padding: 20px;
+      }
+      .wrap {
+        width: min(980px, 100%);
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 16px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: color-mix(in srgb, var(--panel) 90%, black);
+        padding: 16px;
+      }
+      h1, h2 { margin: 0 0 12px; }
+      canvas {
+        width: 100%;
+        max-width: 460px;
+        aspect-ratio: 10 / 20;
+        border: 1px solid var(--line);
+        background: #020617;
+        image-rendering: pixelated;
+      }
+      .row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+      input {
+        flex: 1;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 8px 10px;
+        background: #020617;
+        color: var(--ink);
+      }
+      button {
+        border: 0;
+        border-radius: 10px;
+        padding: 8px 12px;
+        background: var(--accent);
+        color: #042f2e;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      #leaderboard li { display: flex; justify-content: space-between; margin: 6px 0; color: var(--sub); }
+      .tips { color: var(--sub); font-size: 14px; line-height: 1.5; }
+      @media (max-width: 840px) { .wrap { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <section class="card">
+        <h1>俄罗斯方块 (TiDB 排行榜)</h1>
+        <div class="row">
+          <input id="username" placeholder="输入用户名后开始" maxlength="64" />
+          <button id="startBtn">开始游戏</button>
+        </div>
+        <div class="row"><strong>当前分数: <span id="score">0</span></strong></div>
+        <canvas id="game" width="300" height="600"></canvas>
+        <p class="tips">操作: ← → 移动, ↑ 旋转, ↓ 加速下落。每消一行 +1 分。</p>
+      </section>
+      <aside class="card">
+        <h2>排行榜</h2>
+        <ol id="leaderboard"></ol>
+      </aside>
+    </div>
+    <script src="/static/tetris.js"></script>
+  </body>
+</html>

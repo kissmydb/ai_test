@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .DS_Store
+tetris_test/.env
+tetris_test/.venv/
